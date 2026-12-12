@@ -2,9 +2,9 @@ import sbt.*
 
 object AppDependencies {
 
-  private val bootstrapPlayVersion = "10.8.0"
-  private val hmrcPlayFrontendVersion = "13.13.0"
-  private val hmrcMongoVersion = "2.13.0"
+  private val bootstrapPlayVersion = "10.9.0"
+  private val hmrcPlayFrontendVersion = "13.19.0"
+  private val hmrcMongoVersion = "2.15.0"
   private val playSuffix = "-play-30"
 
   val compile: Seq[ModuleID] = Seq(
