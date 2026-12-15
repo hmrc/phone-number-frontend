@@ -21,23 +21,18 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatestplus.play.guice.GuiceOneAppPerSuite
 import play.api.test.{FakeRequest, Injecting}
+import uk.gov.hmrc.cipphonenumberfrontend.handlers.ErrorHandler
 
-class ErrorHandlerSpec
-    extends AnyWordSpec
-    with Matchers
-    with GuiceOneAppPerSuite
-    with Injecting {
+class ErrorHandlerSpec extends AnyWordSpec with Matchers with GuiceOneAppPerSuite with Injecting:
 
   private val fakeRequest = FakeRequest("GET", "/")
 
   private val handler = inject[ErrorHandler]
 
-  "standardErrorTemplate" should {
+  "standardErrorTemplate" should:
     "render HTML" in {
       val html = handler
         .standardErrorTemplate("title", "heading", "message")(fakeRequest)
         .futureValue
       html.contentType shouldBe "text/html"
     }
-  }
-}

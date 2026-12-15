@@ -14,3 +14,8 @@
 
 GET         /phone-number-verification/test-only/test-setup                      uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.show()
 POST        /phone-number-verification/test-only/test-setup                      uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.submit()
+
+GET         /phone-number-verification/test-only/time-out                        uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.timeOut()
+GET         /phone-number-verification/test-only/sign-out                        uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.signOut()
+GET         /phone-number-verification/test-only/accessibility-statement         uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.accessibilityStatement()
+GET         /phone-number-verification/test-only/consuming-service               uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.consumingService()

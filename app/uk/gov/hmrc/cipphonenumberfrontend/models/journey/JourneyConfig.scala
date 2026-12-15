@@ -19,10 +19,10 @@ package uk.gov.hmrc.cipphonenumberfrontend.models.journey
 import play.api.libs.json.{Format, Json}
 
 case class JourneyConfig(
-    credentialId: String,
-    options: JourneyOptions,
-    labels: Option[JourneyLabels] = None,
-    phoneNumberToVerify: Option[String] = None
+  credentialId: String,
+  options: JourneyOptions,
+  labels: Option[JourneyLabels] = None,
+  phoneNumberToVerify: Option[String] = None
 )
 
 object JourneyConfig {

@@ -19,15 +19,17 @@ package uk.gov.hmrc.cipphonenumberfrontend.models.journey
 import play.api.libs.json.{Json, OFormat}
 
 case class JourneyOptions(
-                           serviceUrl: String,
-                           signOutUrl: String,
-                           accessibilityStatementUrl: String,
-                           completionUrl: String,
-                           displayHmrcBanner: Option[Boolean] = Some(true),
-                           displayPhaseBanner: Option[String] = None,
-                           isWelshEnabled: Option[Boolean] = Some(true),
-                           isBackLinkEnabled: Option[Boolean] = Some(true)
-                         )
+  serviceUrl: String,
+  signOutUrl: String,
+  timeoutUrl: String,
+  accessibilityStatementUrl: String,
+  completionUrl: String,
+  displayHmrcBanner: Option[Boolean] = Some(true),
+  displayPhaseBanner: Option[String] = None,
+  displayPhaseBannerUrl: Option[String] = None,
+  isWelshEnabled: Option[Boolean] = Some(true),
+  isBackLinkEnabled: Option[Boolean] = Some(true)
+)
 
 object JourneyOptions {
   implicit val formats: OFormat[JourneyOptions] = Json.format

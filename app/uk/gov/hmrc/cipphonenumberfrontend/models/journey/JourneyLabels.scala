@@ -19,9 +19,9 @@ package uk.gov.hmrc.cipphonenumberfrontend.models.journey
 import play.api.libs.json.{Format, Json}
 
 case class JourneyLabels(
-                          en: Option[LanguageLabels] = None,
-                          cy: Option[LanguageLabels] = None
-                        )
+  en: Option[LanguageLabels] = None,
+  cy: Option[LanguageLabels] = None
+)
 
 object JourneyLabels {
   implicit val formats: Format[JourneyLabels] = Json.format

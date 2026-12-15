@@ -17,12 +17,14 @@
 package uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers
 
 import play.api.Logging
+import play.api.i18n.Messages
 import play.api.libs.json.Json
-import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
+import play.api.mvc.*
+import uk.gov.hmrc.cipphonenumberfrontend.controllers.actions.AuthenticatedAction
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.Constants
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.forms.TestSetupForm
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.services.TestSetupService
-import uk.gov.hmrc.cipphonenumberfrontend.testOnly.views.html.TestSetupView
+import uk.gov.hmrc.cipphonenumberfrontend.testOnly.views.html.*
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 
 import javax.inject.Inject
@@ -30,34 +32,53 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class TestSetupController @Inject() (
   mcc: MessagesControllerComponents,
-  service: TestSetupService,
-  testSetupView: TestSetupView
+  authAction: AuthenticatedAction,
+  testSetupService: TestSetupService,
+  testSetupView: TestSetupView,
+  timedOutView: TimedOutView,
+  signOutView: SignOutView,
+  accessibilityStatementView: AccessibilityStatementView,
+  consumingServiceView: ConsumingServiceView
 )(implicit ec: ExecutionContext)
     extends FrontendController(mcc)
     with Logging
-    with Constants {
+    with Constants:
 
-  def show(): Action[AnyContent] = Action {
-    implicit request =>
-      Ok(testSetupView(TestSetupForm.form.fill(fullExampleJson)))
+  private given messages(using request: RequestHeader): Messages = mcc.messagesApi.preferred(request)
+
+  def show(): Action[AnyContent] = authAction.async { implicit request =>
+    Future.successful(Ok(testSetupView(TestSetupForm.form.fill(fullExampleJson(request.credentialId)))))
   }
 
-  def submit(): Action[AnyContent] = Action.async {
-    implicit request =>
-      TestSetupForm.form
-        .bindFromRequest()
-        .fold(
-          formWithErrors => Future.successful(BadRequest(testSetupView(formWithErrors))),
-          jsonString => {
-            val jsonBody = Json.parse(jsonString)
+  def submit(): Action[AnyContent] = authAction.async { implicit request =>
+    TestSetupForm.form
+      .bindFromRequest()
+      .fold(
+        formWithErrors => Future.successful(BadRequest(testSetupView(formWithErrors))),
+        jsonString => {
+          val jsonBody = Json.parse(jsonString)
 
-            service
-              .initialiseJourney(jsonBody)
-              .map {
-                initModel =>
-                  Redirect(initModel.startUrl)
-              }
-          }
-        )
+          testSetupService
+            .initialiseJourney(jsonBody)
+            .map { initModel =>
+              Redirect(initModel.startUrl)
+            }
+        }
+      )
   }
-}
+
+  def timeOut(): Action[AnyContent] = Action.async { implicit request =>
+    Future.successful(Ok(timedOutView(testJourneyConfig)))
+  }
+
+  def signOut(): Action[AnyContent] = Action.async { implicit request =>
+    Future.successful(Ok(signOutView(testJourneyConfig)))
+  }
+
+  def accessibilityStatement(): Action[AnyContent] = Action.async { implicit request =>
+    Future.successful(Ok(accessibilityStatementView(testJourneyConfig)))
+  }
+
+  def consumingService(): Action[AnyContent] = Action.async { implicit request =>
+    Future.successful(Ok(consumingServiceView(testJourneyConfig)))
+  }

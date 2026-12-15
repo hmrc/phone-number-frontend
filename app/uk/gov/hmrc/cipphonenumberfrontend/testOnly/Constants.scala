@@ -19,39 +19,44 @@ package uk.gov.hmrc.cipphonenumberfrontend.testOnly
 import play.api.libs.json.Json
 import uk.gov.hmrc.cipphonenumberfrontend.models.journey.*
 
-trait Constants:
+trait Constants {
 
-  val fullExampleJson: String = Json.prettyPrint(
-    Json.toJson(
-      JourneyConfig(
-        credentialId = "1234567890",
-        options = JourneyOptions(
-          serviceUrl = "/phone-number-verification/test-only/test-service",
-          signOutUrl = "/phone-number-verification/test-only/sign-out",
-          accessibilityStatementUrl =
-            "/phone-number-verification/test-only/accessibility",
-          completionUrl =
-            "/phone-number-verification/test-only/consuming-service",
-          displayHmrcBanner = Some(true),
-          displayPhaseBanner = Some("beta"),
-          isWelshEnabled = Some(true),
-          isBackLinkEnabled = Some(true)
-        ),
-        labels = Some(
-          JourneyLabels(
-            en = Some(
-              LanguageLabels(
-                pageTitle = Some("English test page title")
-              )
-            ),
-            cy = Some(
-              LanguageLabels(
-                pageTitle = Some("Welsh test page title")
-              )
-            )
+  val testJourneyConfig: JourneyConfig = JourneyConfig(
+    credentialId = "",
+    options = JourneyOptions(
+      serviceUrl                = "/phone-number-verification/test-only/consuming-service",
+      signOutUrl                = "/phone-number-verification/test-only/sign-out",
+      timeoutUrl                = "/phone-number-verification/test-only/time-out",
+      accessibilityStatementUrl = "/phone-number-verification/test-only/accessibility-statement",
+      completionUrl             = "/phone-number-verification/test-only/consuming-service",
+      displayHmrcBanner         = Some(true),
+      displayPhaseBanner        = Some("beta"),
+      displayPhaseBannerUrl     = Some("/phone-number-verification/test-only/phase-banner"),
+      isWelshEnabled            = Some(true),
+      isBackLinkEnabled         = Some(true)
+    ),
+    labels = Some(
+      JourneyLabels(
+        en = Some(
+          LanguageLabels(
+            pageTitle   = Some("Personal tax account - GOV.UK"),
+            serviceName = Some("Personal tax account")
           )
         ),
-        phoneNumberToVerify = None
+        cy = Some(
+          LanguageLabels(
+            pageTitle   = Some("Cyfrif treth personol - GOV.UK"),
+            serviceName = Some("Cyfrif treth personol")
+          )
+        )
       )
+    ),
+    phoneNumberToVerify = None
+  )
+
+  def fullExampleJson(credentialId: String): String = Json.prettyPrint(
+    Json.toJson(
+      testJourneyConfig.copy(credentialId = credentialId)
     )
   )
+}

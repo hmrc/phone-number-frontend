@@ -1,27 +1,19 @@
-service.name = Telephone number verification service
+service.name = Phone number verification
 
 error.summaryText = There is a problem
+error.browser.title.prefix = Error:
 
-landingPage.title = Telephone number verification service
-landingPage.header = Telephone number verification
-landingPage.verify = Verify
-landingPage.verified = Your telephone number has been verified
+enterPhoneNumber.heading = What is your UK mobile number?
+enterPhoneNumber.label = UK mobile number
+enterPhoneNumber.labelhint = For example, 07700 900 000
+enterPhoneNumber.information1 = We will send you a text message with a confirmation code. This is so you can confirm your mobile number.
+enterPhoneNumber.information2 = We will only use this number to contact you about this service.
+enterPhoneNumber.error.required = This field is required
+enterPhoneNumber.error.invalidCharacters = Enter a mobile number using only numbers and spaces
+enterPhoneNumber.error.invalidMobile = Enter a valid UK mobile number
+enterPhoneNumber.button = Continue
 
-sendCodePage.title = Enter telephone number
-sendCodePage.label = Telephone number
-sendCodePage.hint = For international numbers include the country code
-sendCodePage.button = Continue
-sendCodePage.error = Enter a valid telephone number
-sendCodePage.mobileonly = Only mobile numbers can be verified
-
-verifyCodePage.title = Enter passcode
-verifyCodePage.passcodeSent = We have sent a 6 character passcode to {0}. Enter the code below to continue.
-verifyCodePage.passcodeSentPrompt = It may take a few minutes to arrive.
-verifyCodePage.label = Enter passcode
-verifyCodePage.button = Continue
-verifyCodePage.error = Enter a valid passcode
-verifyCodePage.incorrectPasscode = Enter a correct passcode
-verifyCodePage.passcodeExpired = The passcode has expired
+journey.not.found.heading = No Journey
 
 test-setup.title = Start a new phone number verification journey
 test-setup.enter-json-setup = Enter the JSON for testing the journey
@@ -29,3 +21,7 @@ test-setup.start-new-journey = Start new journey
 test-setup.start-new-journey.error.cannot-parse = Cannot parse the JSON provided
 test-setup.start-new-journey.details.title = Details of the journey configuration
 test-setup.start-new-journey.details.notice = The configuration below is for testing purposes only.
+
+under-construction.title = Under construction
+under-construction.heading = Under construction
+under-construction.message = This is a placeholder page, in future this page will be replaced with the correct onward route for the flow.

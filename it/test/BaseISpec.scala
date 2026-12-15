@@ -27,8 +27,8 @@ import uk.gov.hmrc.http.test.WireMockSupport
 
 trait BaseISpec extends BaseSpec with IntegrationPatience with GuiceOneServerPerSuite with WireMockSupport:
 
-  lazy val baseUrl: String      = s"http://localhost:$port"
-  lazy val wsClient: WSClient   = app.injector.instanceOf[WSClient]
+  lazy val baseUrl: String = s"http://localhost:$port"
+  lazy val wsClient: WSClient = app.injector.instanceOf[WSClient]
   lazy val appConfig: AppConfig = app.injector.instanceOf[AppConfig]
 
   override def fakeApplication(): Application =

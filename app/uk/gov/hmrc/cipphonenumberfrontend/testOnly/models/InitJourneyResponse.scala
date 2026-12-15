@@ -20,7 +20,6 @@ import play.api.libs.json.{Json, OWrites, Reads}
 
 case class InitJourneyResponse(journeyId: String, startUrl: String)
 
-object InitJourneyResponse {
+object InitJourneyResponse:
   implicit def writes: OWrites[InitJourneyResponse] = Json.writes[InitJourneyResponse]
-  implicit def reads: Reads[InitJourneyResponse]    = Json.reads[InitJourneyResponse]
-}
+  implicit def reads: Reads[InitJourneyResponse] = Json.reads[InitJourneyResponse]

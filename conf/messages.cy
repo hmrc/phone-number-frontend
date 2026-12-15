@@ -1,22 +1,19 @@
-service.name = Gwasanaeth dilysu rhifau ffôn
+########################################
+# THIS NEEDS TO BE OFFICIAL TRANSLATED #
+########################################
+service.name = Gwirio rhif ffôn
 
-landingPage.title = Gwasanaeth dilysu rhifau ffôn
-landingPage.header = Dilysu rhif ffôn
-landingPage.verify = Gwirio
-landingPage.verified = Mae eich rhif ffôn wedi'i wirio
+error.summaryText = Mae problem wedi codi
+error.browser.title.prefix = Gwall:
 
-sendCodePage.title = Rhowch rif ffôn
-sendCodePage.label = Rhif Ffon
-sendCodePage.hint = Ar gyfer rhifau rhyngwladol cynhwyswch y cod gwlad
-sendCodePage.button = Parhau
-sendCodePage.error = Rhowch rif ffôn dilys
-sendCodePage.mobileonly = Dim ond rhifau ffôn symudol y gellir eu gwirio
+enterPhoneNumber.heading = Beth yw eich rhif ffôn symudol DU?
+enterPhoneNumber.label = Rhif ffôn symudol DU
+enterPhoneNumber.labelhint = Er enghraifft, 07700 900 000
+enterPhoneNumber.information1 = Byddwn yn anfon neges destun gyda chod cadarnhau atoch. Mae hyn er mwyn i chi allu cadarnhau eich rhif ffôn symudol.
+enterPhoneNumber.information2 = Dim ond i gysylltu â chi am y gwasanaeth hwn y byddwn yn defnyddio'r rhif hwn.
+enterPhoneNumber.error.required = Mae''r maes hwn yn ofynnol
+enterPhoneNumber.error.invalidCharacters = Rhowch rif symudol gan ddefnyddio dim ond rhifau a bylchau
+enterPhoneNumber.error.invalidMobile = Rhowch rif symudol DU dilys
+enterPhoneNumber.button = Parhau
 
-verifyCodePage.title = Rhowch god pas
-verifyCodePage.passcodeSent = Rydym wedi anfon cod pas 6 nod i {0}. Rhowch y cod isod i barhau.
-verifyCodePage.passcodeSentPrompt = Gall gymryd ychydig funudau i gyrraedd.
-verifyCodePage.label = Rhowch god pas
-verifyCodePage.button = Parhau
-verifyCodePage.error = Rhowch god pas dilys
-verifyCodePage.incorrectPasscode = Rhowch god pas cywir
-verifyCodePage.passcodeExpired = Mae'r cod pas wedi dod i ben
+journey.not.found.heading = Dim taith

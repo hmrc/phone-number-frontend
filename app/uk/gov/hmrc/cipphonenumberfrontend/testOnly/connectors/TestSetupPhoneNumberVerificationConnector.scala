@@ -17,11 +17,11 @@
 package uk.gov.hmrc.cipphonenumberfrontend.testOnly.connectors
 
 import play.api.Logging
-import play.api.http.HeaderNames
 import play.api.libs.json.JsValue
 import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
 import uk.gov.hmrc.cipphonenumberfrontend.config.AppConfig
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.models.InitJourneyResponse
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps, UpstreamErrorResponse}
 
@@ -29,10 +29,12 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class TestSetupPhoneNumberVerificationConnector @Inject()(appConfig: AppConfig, http: HttpClientV2)(implicit executionContext: ExecutionContext) extends Logging:
+class TestSetupPhoneNumberVerificationConnector @Inject() (appConfig: AppConfig, http: HttpClientV2)(implicit executionContext: ExecutionContext)
+    extends Logging:
 
   def initialiseJourney(jsonBody: JsValue)(implicit hc: HeaderCarrier): Future[InitJourneyResponse] = {
-    http.post(url"${appConfig.phoneNumberVerificationBaseUrl}/phone-number-verification/journey/init")
+    http
+      .post(url"${appConfig.phoneNumberVerificationBaseUrl}/phone-number-verification/journey/init")
       .withBody(jsonBody)
       .execute[InitJourneyResponse]
       .recover {

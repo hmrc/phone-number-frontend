@@ -18,19 +18,17 @@ package uk.gov.hmrc.cipphonenumberfrontend.testOnly.services
 
 import play.api.Logging
 import play.api.libs.json.JsValue
-import uk.gov.hmrc.cipphonenumberfrontend.models.HttpErrorResponse
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.connectors.TestSetupPhoneNumberVerificationConnector
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.models.InitJourneyResponse
 import uk.gov.hmrc.http.HeaderCarrier
 
-import javax.inject.Inject
+import javax.inject.{Inject, Singleton}
 import scala.concurrent.Future
-import javax.inject.Singleton
 
 @Singleton
 class TestSetupService @Inject() (
   testSetupPhoneNumberVerificationConnector: TestSetupPhoneNumberVerificationConnector
 ) extends Logging:
 
-  def initialiseJourney(jsonBody: JsValue)(implicit headerCarrier: HeaderCarrier): Future[InitJourneyResponse] = 
+  def initialiseJourney(jsonBody: JsValue)(implicit headerCarrier: HeaderCarrier): Future[InitJourneyResponse] =
     testSetupPhoneNumberVerificationConnector.initialiseJourney(jsonBody)

@@ -21,21 +21,30 @@ import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 import javax.inject.{Inject, Singleton}
 
+trait AppConfig {
+  def welshLanguageSupportEnabled: Boolean
+
+  def phoneNumberVerificationBaseUrl: String
+
+  def platformFrontendHost: String
+
+  def signInUrl: String
+
+  def frontendPrefixUrl: String
+}
+
 @Singleton
-class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig) {
+class AppConfigImpl @Inject() (val config: Configuration, servicesConfig: ServicesConfig) extends AppConfig:
+
   val welshLanguageSupportEnabled: Boolean = config
     .getOptional[Boolean]("features.welsh-language-support")
     .getOrElse(false)
 
-  lazy val proxyUrlProtocol: String =
-    config.get[String]("microservice.services.cipphonenumber.protocol")
-  lazy val proxyUrlHost: String =
-    config.get[String]("microservice.services.cipphonenumber.host")
-  lazy val proxyUrlPort: String =
-    config.get[String]("microservice.services.cipphonenumber.port")
-  lazy val gatewayAuthToken: String =
-    config.get[String]("microservice.services.cipphonenumber.auth-token")
+  def phoneNumberVerificationBaseUrl: String = servicesConfig.baseUrl("phone-number-verification")
 
-  val phoneNumberVerificationFrontendBaseUrl: String = servicesConfig.baseUrl("phone-number-verification-frontend")
-  val phoneNumberVerificationBaseUrl: String = servicesConfig.baseUrl("phone-number-verification")
-}
+  def platformFrontendHost: String =
+    config.getOptional[String]("platform.frontend.host").getOrElse("http://localhost:9949")
+
+  def signInUrl: String = config.get[String]("urls.sign-in")
+
+  def frontendPrefixUrl: String = config.get[String]("urls.frontend-prefix")
