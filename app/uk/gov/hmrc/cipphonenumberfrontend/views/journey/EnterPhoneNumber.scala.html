@@ -1,0 +1,79 @@
+@*
+ * Copyright 2023 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import play.twirl.api.{Html, HtmlFormat}
+@import uk.gov.hmrc.cipphonenumberfrontend.views.html.{HmrcLayout, components}
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.content.Content
+@import uk.gov.hmrc.govukfrontend.views.viewmodels.content.HtmlContent
+@import uk.gov.hmrc.hmrcfrontend.views.Implicits.RichErrorSummary
+
+@this(
+  layout: HmrcLayout,
+  formWithCSRF: FormWithCSRF,
+  govukErrorSummary: GovukErrorSummary,
+  govukInput: GovukInput,
+  govukButton: GovukButton,
+  p: components.p
+)
+
+@(form: Form[uk.gov.hmrc.cipphonenumberfrontend.models.journey.EnterPhoneNumberForm])(implicit request: Request[_], messages: Messages)
+
+@hintText(): Content = @{
+  HtmlContent(
+    HtmlFormat.fill(Seq(
+      p(classes = "govuk-body") {
+        Html(messages("enterPhoneNumber.hint1"))
+      },
+      p(classes = "govuk-body") {
+        Html(messages("enterPhoneNumber.hint2"))
+      }
+    ))
+  )
+}
+
+@layout() {
+
+  @if(form.errors.nonEmpty) {
+    @govukErrorSummary(ErrorSummary().withFormErrorsAsText(form))
+  }
+
+  @formWithCSRF(uk.gov.hmrc.cipphonenumberfrontend.controllers.journey.routes.JourneyController.submitPhoneNumber("123")) {
+
+    @govukInput(Input(
+      id = "enter-phone-number",
+      name = "phoneNumber",
+      label = Label(
+        isPageHeading = true,
+        classes = "govuk-label--l",
+        content = Text(messages("enterPhoneNumber.title"))
+      ),
+      hint = Some(Hint(
+        content = hintText()
+      )),
+      classes = "govuk-input--width-20"
+    ))
+
+    @govukButton(Button(
+      content = Text(messages("enterPhoneNumber.button")),
+      inputType = Some("submit"),
+      preventDoubleClick = Some(true)
+    ))
+
+
+
+
+  }
+}

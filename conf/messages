@@ -23,6 +23,11 @@ verifyCodePage.error = Enter a valid passcode
 verifyCodePage.incorrectPasscode = Enter a correct passcode
 verifyCodePage.passcodeExpired = The passcode has expired
 
+enterPhoneNumber.title = What is your UK mobile number?
+enterPhoneNumber.hint1 = We will send you a text message with a confirmation code. This is so you can confirm your mobile number.
+enterPhoneNumber.hint2 = We will only use this number to contact you about this service.
+enterPhoneNumber.button = Continue
+
 test-setup.title = Start a new phone number verification journey
 test-setup.enter-json-setup = Enter the JSON for testing the journey
 test-setup.start-new-journey = Start new journey

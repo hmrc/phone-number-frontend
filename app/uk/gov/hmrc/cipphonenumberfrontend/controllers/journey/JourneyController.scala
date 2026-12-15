@@ -18,14 +18,30 @@ package uk.gov.hmrc.cipphonenumberfrontend.controllers.journey
 
 import play.api.Logging
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
+import uk.gov.hmrc.cipphonenumberfrontend.models.journey.EnterPhoneNumberForm
+import uk.gov.hmrc.cipphonenumberfrontend.views.html.journey.EnterPhoneNumber
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendController
 
 import javax.inject.Inject
 
-class JourneyController @Inject() (mcc: MessagesControllerComponents) extends FrontendController(mcc) with Logging:
+class JourneyController @Inject() (
+                                    mcc: MessagesControllerComponents,
+                                    enterPhoneNumber: EnterPhoneNumber
+                                  ) extends FrontendController(mcc) with Logging:
 
   def enterPhoneNumber(journeyId: String): Action[AnyContent] = Action { implicit request =>
-    NotImplemented(s"Enter phone number page for journeyId: $journeyId is not implemented yet.")
+    Ok(enterPhoneNumber(EnterPhoneNumberForm.form))
+  }
+
+  def submitPhoneNumber(journeyId: String): Action[AnyContent] = Action { implicit request =>
+    EnterPhoneNumberForm.form.bindFromRequest().fold(
+      formWithErrors => BadRequest(enterPhoneNumber(formWithErrors)),
+      formData => {
+        // Here you would typically handle the submitted phone number, e.g., save it to a database or send it to another service.
+        logger.info(s"Received phone number: ${formData.phoneNumber} for journeyId: $journeyId")
+        Redirect(routes.JourneyController.enterPassCode(journeyId))
+      }
+    )
   }
 
   def enterPassCode(journeyId: String): Action[AnyContent] = Action { implicit request =>

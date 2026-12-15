@@ -14,11 +14,11 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.cipphonenumberfrontend.views.html.Layout
+@import uk.gov.hmrc.cipphonenumberfrontend.views.html.HmrcLayout
 @import uk.gov.hmrc.govukfrontend.views.html.components.FormWithCSRF as PlayFrontendFormWithCSRF
 
 @this(
-  layout: Layout,
+  layout: HmrcLayout,
   formWithCsrf: PlayFrontendFormWithCSRF,
   errorSummary: GovukErrorSummary,
   govukWarningText : GovukWarningText,
@@ -28,10 +28,7 @@
 )
 @(jsonForm: Form[String])(implicit messages: Messages, requestHeader: RequestHeader)
 
-@layout(
-  pageTitle = None,
-  backLinkUrl = None
-) {
+@layout(pageTitle = Some(messages("test-setup.title")), includeBackLink = false) {
 
   @if(jsonForm.errors.nonEmpty) {
     @errorSummary(ErrorSummary(

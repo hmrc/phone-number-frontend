@@ -10,4 +10,5 @@ GET         /assets/*file         controllers.Assets.versioned(path = "/public",
 
 # Frontend journey routes
 GET         /journey/:journeyId/enter-phone-number  uk.gov.hmrc.cipphonenumberfrontend.controllers.journey.JourneyController.enterPhoneNumber(journeyId: String)
+POST        /journey/:journeyId/enter-phone-number  uk.gov.hmrc.cipphonenumberfrontend.controllers.journey.JourneyController.submitPhoneNumber(journeyId: String)
 GET         /journey/:journeyId/enter-pass-code     uk.gov.hmrc.cipphonenumberfrontend.controllers.journey.JourneyController.enterPassCode(journeyId: String)
