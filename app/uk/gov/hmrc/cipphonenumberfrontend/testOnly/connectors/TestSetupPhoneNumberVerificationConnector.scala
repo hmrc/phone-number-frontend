@@ -17,13 +17,13 @@
 package uk.gov.hmrc.cipphonenumberfrontend.testOnly.connectors
 
 import play.api.Logging
-import play.api.http.HeaderNames
 import play.api.libs.json.JsValue
 import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
 import uk.gov.hmrc.cipphonenumberfrontend.config.AppConfig
 import uk.gov.hmrc.cipphonenumberfrontend.testOnly.models.InitJourneyResponse
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, StringContextOps, UpstreamErrorResponse}
+import uk.gov.hmrc.http.HttpReads.Implicits._
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}

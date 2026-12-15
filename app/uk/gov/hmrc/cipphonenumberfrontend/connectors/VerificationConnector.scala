@@ -44,8 +44,10 @@ class VerificationConnector @Inject() (
 ) {
   private val verificationBaseUrl =
     s"${config.proxyUrlProtocol}://${config.proxyUrlHost}:${config.proxyUrlPort}"
+    
   private val sendCodeUrl =
     s"$verificationBaseUrl/phone-number-verification/send-code"
+    
   private val verifyCodeUrl =
     s"$verificationBaseUrl/phone-number-verification/verify-code"
 

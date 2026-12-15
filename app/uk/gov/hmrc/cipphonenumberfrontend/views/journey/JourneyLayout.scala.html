@@ -1,0 +1,53 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import uk.gov.hmrc.cipphonenumberfrontend.models.journey.JourneyConfig
+@import uk.gov.hmrc.cipphonenumberfrontend.views.html.templates
+@import uk.gov.hmrc.hmrcfrontend.config.ContactFrontendConfig
+@import uk.gov.hmrc.hmrcfrontend.views.config.{StandardAlphaBanner, StandardBetaBanner}
+@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage.ServiceURLs
+
+
+@this(
+  layout: templates.Layout,
+  standardBetaBanner: StandardBetaBanner,
+  standardAlphaBanner: StandardAlphaBanner
+)(implicit cfConfig: ContactFrontendConfig)
+
+@(pageTitle: Option[String] = None, journeyConfig: JourneyConfig)(contentBlock: Html)(implicit request: RequestHeader, messages: Messages)
+
+@layout(
+  pageTitle = pageTitle,
+  serviceName = journeyConfig.labels.flatMap(labels =>
+    (if (messages.lang.code == "cy") labels.cy else labels.en)
+      .flatMap(_.serviceName)
+  ),
+  includeWelshToggle = journeyConfig.options.isWelshEnabled.contains(true),
+  includeBackLink = journeyConfig.options.isBackLinkEnabled.contains(true),
+  serviceURLs = ServiceURLs(
+    serviceUrl = Some(journeyConfig.options.serviceUrl),
+    signOutUrl = Some(journeyConfig.options.signOutUrl),
+    accessibilityStatementUrl = Some(journeyConfig.options.accessibilityStatementUrl)
+  ),
+  banners = Banners(
+    displayHmrcBanner = journeyConfig.options.displayHmrcBanner.contains(true),
+    phaseBanner = journeyConfig.options.displayPhaseBanner match {
+      case Some("alpha") => Some(standardAlphaBanner(journeyConfig.options.displayPhaseBannerUrl.getOrElse("")))
+      case Some("beta") => journeyConfig.options.displayPhaseBannerUrl.map(url => standardBetaBanner(url)).orElse(Some(standardBetaBanner()))
+      case _ => None
+    }
+  )
+)(contentBlock)

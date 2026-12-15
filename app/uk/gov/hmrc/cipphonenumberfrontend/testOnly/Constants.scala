@@ -34,6 +34,7 @@ trait Constants:
             "/phone-number-verification/test-only/consuming-service",
           displayHmrcBanner = Some(true),
           displayPhaseBanner = Some("beta"),
+          displayPhaseBannerUrl = Some("/phone-number-verification/test-only/phase-banner"),
           isWelshEnabled = Some(true),
           isBackLinkEnabled = Some(true)
         ),
@@ -41,12 +42,14 @@ trait Constants:
           JourneyLabels(
             en = Some(
               LanguageLabels(
-                pageTitle = Some("English test page title")
+                pageTitle = Some("English test page title"),
+                serviceName = Some("English test service name")
               )
             ),
             cy = Some(
               LanguageLabels(
-                pageTitle = Some("Welsh test page title")
+                pageTitle = Some("Welsh test page title"),
+                serviceName = Some("Welsh test service name")
               )
             )
           )

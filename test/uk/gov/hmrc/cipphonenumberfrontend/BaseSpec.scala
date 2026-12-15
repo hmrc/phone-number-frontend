@@ -22,9 +22,14 @@ import org.scalatest.OptionValues
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import play.api.inject.guice.GuiceApplicationBuilder
 
-trait BaseSpec extends AnyWordSpec with Matchers with ScalaFutures with OptionValues with TestData {
+trait BaseSpec extends AnyWordSpec with Matchers with ScalaFutures with OptionValues with TestData:
 
   implicit val mat: Materializer                     = Materializer(ActorSystem())
   implicit val ec: scala.concurrent.ExecutionContext = scala.concurrent.ExecutionContext.global
-}
+
+  protected def applicationBuilder(): GuiceApplicationBuilder =
+    new GuiceApplicationBuilder()
+      .configure()
+      .overrides()

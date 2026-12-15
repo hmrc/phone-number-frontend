@@ -21,21 +21,37 @@ import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 import javax.inject.{Inject, Singleton}
 
+trait AppConfig {
+  def welshLanguageSupportEnabled: Boolean
+
+  def proxyUrlProtocol: String
+  def proxyUrlHost: String
+  def proxyUrlPort: String
+  def gatewayAuthToken: String
+
+  def phoneNumberVerificationFrontendBaseUrl: String
+  def phoneNumberVerificationBaseUrl: String
+}
+
 @Singleton
-class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig) {
+class AppConfigImpl @Inject() (config: Configuration, servicesConfig: ServicesConfig) extends AppConfig {
+
   val welshLanguageSupportEnabled: Boolean = config
     .getOptional[Boolean]("features.welsh-language-support")
     .getOrElse(false)
 
   lazy val proxyUrlProtocol: String =
     config.get[String]("microservice.services.cipphonenumber.protocol")
+
   lazy val proxyUrlHost: String =
     config.get[String]("microservice.services.cipphonenumber.host")
+
   lazy val proxyUrlPort: String =
     config.get[String]("microservice.services.cipphonenumber.port")
+
   lazy val gatewayAuthToken: String =
     config.get[String]("microservice.services.cipphonenumber.auth-token")
 
-  val phoneNumberVerificationFrontendBaseUrl: String = servicesConfig.baseUrl("phone-number-verification-frontend")
-  val phoneNumberVerificationBaseUrl: String = servicesConfig.baseUrl("phone-number-verification")
+  def phoneNumberVerificationFrontendBaseUrl: String = servicesConfig.baseUrl("phone-number-verification-frontend")
+  def phoneNumberVerificationBaseUrl: String         = servicesConfig.baseUrl("phone-number-verification")
 }

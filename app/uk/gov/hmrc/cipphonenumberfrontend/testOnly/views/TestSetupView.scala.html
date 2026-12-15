@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.cipphonenumberfrontend.views.html.Layout
+@import uk.gov.hmrc.cipphonenumberfrontend.views.html.templates.Layout
 @import uk.gov.hmrc.govukfrontend.views.html.components.FormWithCSRF as PlayFrontendFormWithCSRF
 
 @this(
@@ -29,8 +29,11 @@
 @(jsonForm: Form[String])(implicit messages: Messages, requestHeader: RequestHeader)
 
 @layout(
-  pageTitle = None,
-  backLinkUrl = None
+  pageTitle = Some(messages("test-setup.title")),
+  serviceName = None,
+  includeWelshToggle = false,
+  includeBackLink = false,
+  banners = Banners(displayHmrcBanner = true)
 ) {
 
   @if(jsonForm.errors.nonEmpty) {

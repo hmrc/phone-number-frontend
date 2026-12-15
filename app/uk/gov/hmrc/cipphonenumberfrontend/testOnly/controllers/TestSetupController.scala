@@ -37,9 +37,9 @@ class TestSetupController @Inject() (
     with Logging
     with Constants {
 
-  def show(): Action[AnyContent] = Action {
+  def show(): Action[AnyContent] = Action.async {
     implicit request =>
-      Ok(testSetupView(TestSetupForm.form.fill(fullExampleJson)))
+      Future.successful(Ok(testSetupView(TestSetupForm.form.fill(fullExampleJson))))
   }
 
   def submit(): Action[AnyContent] = Action.async {

@@ -23,6 +23,16 @@ verifyCodePage.error = Enter a valid passcode
 verifyCodePage.incorrectPasscode = Enter a correct passcode
 verifyCodePage.passcodeExpired = The passcode has expired
 
+enterPhoneNumber.heading = What is your UK mobile number?
+enterPhoneNumber.label = UK mobile number
+enterPhoneNumber.labelhint = For example, 07700 900 000
+enterPhoneNumber.information1 = We will send you a text message with a confirmation code. This is so you can confirm your mobile number.
+enterPhoneNumber.information2 = We will only use this number to contact you about this service.
+enterPhoneNumber.error.required = This field is required
+enterPhoneNumber.error.invalidCharacters = Enter a mobile number using only numbers and spaces
+enterPhoneNumber.error.invalidMobile = Enter a valid UK mobile number
+enterPhoneNumber.button = Continue
+
 test-setup.title = Start a new phone number verification journey
 test-setup.enter-json-setup = Enter the JSON for testing the journey
 test-setup.start-new-journey = Start new journey

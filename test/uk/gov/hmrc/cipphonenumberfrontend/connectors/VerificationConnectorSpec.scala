@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.cipphonenumberfrontend.connectors
 
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.typesafe.config.ConfigFactory
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.should.Matchers
@@ -24,11 +24,8 @@ import org.scalatest.wordspec.AnyWordSpec
 import play.api.Configuration
 import play.api.http.Status.OK
 import play.api.test.Helpers.{await, defaultAwaitTimeout}
-import uk.gov.hmrc.cipphonenumberfrontend.config.AppConfig
-import uk.gov.hmrc.cipphonenumberfrontend.models.{
-  PhoneNumberAndPasscode,
-  PhoneNumber
-}
+import uk.gov.hmrc.cipphonenumberfrontend.config.{AppConfig, AppConfigImpl}
+import uk.gov.hmrc.cipphonenumberfrontend.models.{PhoneNumber, PhoneNumberAndPasscode}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.test.{HttpClientV2Support, WireMockSupport}
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
@@ -105,7 +102,7 @@ class VerificationConnectorSpec
       )
       .withFallback(Configuration(ConfigFactory.load()))
 
-    private val appConfig = new AppConfig(
+    private val appConfig = new AppConfigImpl(
       configuration,
       new ServicesConfig(configuration)
     )

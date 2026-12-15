@@ -16,6 +16,43 @@
 
 package uk.gov.hmrc.cipphonenumberfrontend
 
+import uk.gov.hmrc.cipphonenumberfrontend.models.journey.{JourneyLabels, JourneyMongoDocument, LanguageLabels}
+
 trait TestData {
 
+  val testCredentialId: String     = "test-credential-id"
+  val testJourneyId: String        = "test-journey-id"
+  val testJourneyUserAgent: String = "test-user-agent"
+
+  val testJourneyMongoDocument: JourneyMongoDocument = JourneyMongoDocument(
+    journeyId = testJourneyId,
+    journeyUserAgent = testJourneyUserAgent,
+    journeyConfig = uk.gov.hmrc.cipphonenumberfrontend.models.journey.JourneyConfig(
+      credentialId = testCredentialId,
+      options = uk.gov.hmrc.cipphonenumberfrontend.models.journey.JourneyOptions(
+        serviceUrl = "",
+        signOutUrl = "",
+        accessibilityStatementUrl = "",
+        completionUrl = "",
+        displayHmrcBanner = Some(true),
+        displayPhaseBanner = None,
+        isWelshEnabled = Some(true),
+        isBackLinkEnabled = Some(true)
+      ),
+      labels = Some(
+        JourneyLabels(
+          en = Some(
+            LanguageLabels(
+              serviceName = Some("English Service Name")
+            )
+          ),
+          cy = Some(
+            LanguageLabels(
+              serviceName = Some("Welsh Service Name")
+            )
+          )
+        )
+      )
+    )
+  )
 }
