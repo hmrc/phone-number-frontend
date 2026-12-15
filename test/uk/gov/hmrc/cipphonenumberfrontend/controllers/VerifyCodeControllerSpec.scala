@@ -78,7 +78,7 @@ class VerifyCodeControllerSpec
       status(result) shouldBe SEE_OTHER
       headers(result).apply(
         "Location"
-      ) shouldBe "/phone-number-example-frontend"
+      ) shouldBe "/phone-number-verification"
 
       verify(mockVerifyPasscodePage, never()).apply(any())(any(), any())
     }
@@ -116,7 +116,7 @@ class VerifyCodeControllerSpec
       val result = controller.verifyCode(request)
       status(result) shouldBe Status.SEE_OTHER
       header("Location", result) shouldBe Some(
-        "/phone-number-example-frontend?verified=true"
+        "/phone-number-verification?verified=true"
       )
 
       verify(mockVerifyConnector, atLeastOnce())

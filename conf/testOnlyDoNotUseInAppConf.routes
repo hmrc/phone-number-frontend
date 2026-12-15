@@ -11,3 +11,6 @@
 
 # Add all the application routes to the prod.routes file
 ->         /                          prod.Routes
+
+GET         /phone-number-verification/test-only/test-setup                      uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.show()
+POST        /phone-number-verification/test-only/test-setup                      uk.gov.hmrc.cipphonenumberfrontend.testOnly.controllers.TestSetupController.submit()

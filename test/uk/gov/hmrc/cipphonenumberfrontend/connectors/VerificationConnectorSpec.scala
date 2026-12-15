@@ -17,6 +17,7 @@
 package uk.gov.hmrc.cipphonenumberfrontend.connectors
 
 import com.github.tomakehurst.wiremock.client.WireMock._
+import com.typesafe.config.ConfigFactory
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -30,6 +31,7 @@ import uk.gov.hmrc.cipphonenumberfrontend.models.{
 }
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.test.{HttpClientV2Support, WireMockSupport}
+import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 import scala.concurrent.ExecutionContext.Implicits.global
 
@@ -92,8 +94,8 @@ class VerificationConnectorSpec
     protected val verifyPasscodeUrl: String =
       "/phone-number-verification/verify-code"
 
-    private val appConfig = new AppConfig(
-      Configuration.from(
+    private val configuration = Configuration
+      .from(
         Map(
           "microservice.services.cipphonenumber.host" -> wireMockHost,
           "microservice.services.cipphonenumber.port" -> wireMockPort,
@@ -101,6 +103,11 @@ class VerificationConnectorSpec
           "microservice.services.cipphonenumber.auth-token" -> "fake-token"
         )
       )
+      .withFallback(Configuration(ConfigFactory.load()))
+
+    private val appConfig = new AppConfig(
+      configuration,
+      new ServicesConfig(configuration)
     )
 
     implicit protected val hc: HeaderCarrier = HeaderCarrier()

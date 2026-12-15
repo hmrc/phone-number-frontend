@@ -17,11 +17,12 @@
 package uk.gov.hmrc.cipphonenumberfrontend.config
 
 import play.api.Configuration
+import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class AppConfig @Inject() (config: Configuration) {
+class AppConfig @Inject() (config: Configuration, servicesConfig: ServicesConfig) {
   val welshLanguageSupportEnabled: Boolean = config
     .getOptional[Boolean]("features.welsh-language-support")
     .getOrElse(false)
@@ -35,4 +36,6 @@ class AppConfig @Inject() (config: Configuration) {
   lazy val gatewayAuthToken: String =
     config.get[String]("microservice.services.cipphonenumber.auth-token")
 
+  val phoneNumberVerificationFrontendBaseUrl: String = servicesConfig.baseUrl("phone-number-verification-frontend")
+  val phoneNumberVerificationBaseUrl: String = servicesConfig.baseUrl("phone-number-verification")
 }

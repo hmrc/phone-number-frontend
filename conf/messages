@@ -1,5 +1,7 @@
 service.name = Telephone number verification service
 
+error.summaryText = There is a problem
+
 landingPage.title = Telephone number verification service
 landingPage.header = Telephone number verification
 landingPage.verify = Verify
@@ -20,3 +22,10 @@ verifyCodePage.button = Continue
 verifyCodePage.error = Enter a valid passcode
 verifyCodePage.incorrectPasscode = Enter a correct passcode
 verifyCodePage.passcodeExpired = The passcode has expired
+
+test-setup.title = Start a new phone number verification journey
+test-setup.enter-json-setup = Enter the JSON for testing the journey
+test-setup.start-new-journey = Start new journey
+test-setup.start-new-journey.error.cannot-parse = Cannot parse the JSON provided
+test-setup.start-new-journey.details.title = Details of the journey configuration
+test-setup.start-new-journey.details.notice = The configuration below is for testing purposes only.

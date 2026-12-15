@@ -7,3 +7,7 @@ POST        /send-code            uk.gov.hmrc.cipphonenumberfrontend.controllers
 GET         /verify-code          uk.gov.hmrc.cipphonenumberfrontend.controllers.VerifyCodeController.verifyCodeForm(phoneNumber: Option[String] ?= None)
 POST        /verify-code          uk.gov.hmrc.cipphonenumberfrontend.controllers.VerifyCodeController.verifyCode
 GET         /assets/*file         controllers.Assets.versioned(path = "/public", file: Asset)
+
+# Frontend journey routes
+GET         /journey/:journeyId/enter-phone-number  uk.gov.hmrc.cipphonenumberfrontend.controllers.journey.JourneyController.enterPhoneNumber(journeyId: String)
+GET         /journey/:journeyId/enter-pass-code     uk.gov.hmrc.cipphonenumberfrontend.controllers.journey.JourneyController.enterPassCode(journeyId: String)
