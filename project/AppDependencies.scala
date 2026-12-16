@@ -2,7 +2,7 @@ import sbt.*
 
 object AppDependencies {
 
-  private val bootstrapPlayVersion = "10.9.0"
+  private val bootstrapPlayVersion = "10.10.0"
   private val hmrcPlayFrontendVersion = "13.19.0"
   private val hmrcMongoVersion = "2.15.0"
   private val playSuffix = "-play-30"
